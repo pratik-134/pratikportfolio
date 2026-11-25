@@ -1,0 +1,139 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: $z-header;
+  transition: transform 0.4s $ease-out-expo, background-color 0.3s ease;
+  padding: 1rem 0;
+
+  &.isScrolled {
+    background-color: rgba(239, 235, 227, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid $color-ink-hairline;
+    padding: 0.75rem 0;
+  }
+
+  &.isHidden {
+    transform: translateY(-100%);
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-family-mono;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-ink-primary;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.brandDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: $color-accent;
+}
+
+.nav {
+  display: none;
+
+  @include md {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+}
+
+.navLink {
+  @include editorial-label;
+  color: $color-ink-secondary;
+  padding: 0.35rem 0.25rem;
+  position: relative;
+  transition: color 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: $color-accent;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.25s $ease-out-expo;
+  }
+
+  &:hover {
+    color: $color-ink-primary;
+
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.clock {
+  font-family: $font-family-mono;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: $color-ink-secondary;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.clockCity {
+  color: $color-ink-muted;
+  text-transform: uppercase;
+}
+
+.clockPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  display: inline-block;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+  animation: pulseGreen 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseGreen {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
