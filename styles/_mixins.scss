@@ -1,0 +1,76 @@
+@use 'tokens' as *;
+
+// Responsive breakpoints
+@mixin sm {
+  @media (min-width: #{$bp-sm}) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (min-width: #{$bp-md}) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: #{$bp-lg}) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (min-width: #{$bp-xl}) {
+    @content;
+  }
+}
+
+// Prefers reduced motion query
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Accessible keyboard focus state
+@mixin focus-ring($color: $color-accent) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 3px;
+  }
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// Hairline divider rule
+@mixin hairline-top($color: $color-ink-hairline) {
+  border-top: 1px solid $color;
+}
+
+@mixin hairline-bottom($color: $color-ink-hairline) {
+  border-bottom: 1px solid $color;
+}
+
+// Monospace editorial label style
+@mixin editorial-label {
+  font-family: $font-family-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+// Masked text reveal container
+@mixin mask-reveal-container {
+  overflow: hidden;
+  display: block;
+}
+
+// Truncate single line
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
