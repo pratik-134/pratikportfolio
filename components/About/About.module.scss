@@ -1,0 +1,166 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.about {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 8rem) 0;
+  border-bottom: 1px solid $color-ink-hairline;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid $color-ink-hairline;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.sectionIndex {
+  @include editorial-label;
+  color: $color-accent;
+  font-weight: 700;
+}
+
+.sectionHeading {
+  font-family: $font-family-display;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+
+  @include lg {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.summaryCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.leadLabel {
+  @include editorial-label;
+  color: $color-ink-muted;
+}
+
+.summaryText {
+  font-size: clamp(1.2rem, 2.1vw, 1.85rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: $color-ink-primary;
+  font-weight: 400;
+
+  // Words inside
+  :global(.split-word) {
+    display: inline-block;
+    transition: opacity 0.15s ease;
+    opacity: 0.25;
+  }
+}
+
+.editorialCallout {
+  border-left: 2px solid $color-accent;
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+}
+
+.calloutText {
+  font-family: $font-family-mono;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: $color-ink-secondary;
+}
+
+.metricsCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.metricsHeader {
+  @include editorial-label;
+  color: $color-ink-muted;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid $color-ink-hairline;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid $color-ink-hairline;
+  border-left: 1px solid $color-ink-hairline;
+
+  @include sm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.metricCell {
+  padding: 1.75rem 1.5rem;
+  border-right: 1px solid $color-ink-hairline;
+  border-bottom: 1px solid $color-ink-hairline;
+  background-color: transparent;
+  transition: background-color 0.25s ease;
+
+  &:hover {
+    background-color: rgba(228, 65, 31, 0.03);
+  }
+
+  &--featured {
+    grid-column: 1 / -1;
+    background-color: rgba(17, 17, 17, 0.02);
+  }
+}
+
+.metricValueWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.metricPrefix,
+.metricSuffix {
+  font-family: $font-family-mono;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  color: $color-accent;
+}
+
+.metricNumber {
+  font-family: $font-family-mono;
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: $color-ink-primary;
+}
+
+.metricLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $color-ink-primary;
+  margin-bottom: 0.25rem;
+}
+
+.metricSublabel {
+  font-family: $font-family-mono;
+  font-size: 0.75rem;
+  color: $color-ink-muted;
+  margin-bottom: 0.35rem;
+}
+
+.metricContext {
+  font-size: 0.82rem;
+  color: $color-ink-secondary;
+  line-height: 1.4;
+}
