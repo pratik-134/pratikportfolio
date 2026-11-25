@@ -1,0 +1,218 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.projectsSection {
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid $color-ink-hairline;
+  overflow: hidden;
+}
+
+.topBar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid $color-ink-hairline;
+  background-color: $color-bg-paper;
+}
+
+.sectionIndex {
+  @include editorial-label;
+  color: $color-accent;
+  font-weight: 700;
+}
+
+.activeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.counterLabel {
+  font-family: $font-family-mono;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: $color-ink-primary;
+}
+
+.progressBarContainer {
+  width: 120px;
+  height: 2px;
+  background-color: rgba(17, 17, 17, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: $color-accent;
+  transform: scaleX(0.33);
+  transform-origin: left center;
+  transition: transform 0.2s ease-out;
+}
+
+// Track container
+.trackContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+// In desktop pinned mode:
+.track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  @include lg {
+    flex-direction: row;
+    width: max-content;
+    height: 100vh;
+    will-change: transform;
+  }
+}
+
+// Project Card / Panel
+.projectPanel {
+  width: 100%;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  border-bottom: 1px solid $color-ink-hairline;
+
+  @include lg {
+    width: 100vw;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: clamp(2rem, 4vw, 4rem) 0;
+    border-bottom: none;
+    border-right: 1px solid $color-ink-hairline;
+    flex-shrink: 0;
+    overflow-y: auto;
+  }
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 4vw, 4.5rem);
+  align-items: center;
+
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.projectInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.headerMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid $color-ink-hairline;
+  padding-bottom: 0.75rem;
+}
+
+.indexBig {
+  font-family: $font-family-mono;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: $color-accent;
+  letter-spacing: -0.05em;
+}
+
+.projectCategory {
+  @include editorial-label;
+  color: $color-ink-muted;
+}
+
+.projectTitle {
+  font-family: $font-family-display;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  color: $color-ink-primary;
+  letter-spacing: -0.02em;
+}
+
+.projectSubtitle {
+  font-family: $font-family-mono;
+  font-size: 0.85rem;
+  color: $color-ink-secondary;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.projectDesc {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+  color: $color-ink-secondary;
+}
+
+.stackWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stackTag {
+  @include editorial-label;
+  font-size: 0.72rem;
+  padding: 0.35rem 0.65rem;
+  background-color: rgba(17, 17, 17, 0.05);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  color: $color-ink-primary;
+}
+
+.highlightsBlock {
+  border-left: 2px solid $color-accent;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.highlightItem {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: $color-ink-secondary;
+}
+
+.resultBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  background-color: rgba(228, 65, 31, 0.08);
+  border: 1px solid rgba(228, 65, 31, 0.25);
+  font-family: $font-family-mono;
+  font-size: 0.82rem;
+  color: $color-ink-primary;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.resultDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: $color-accent;
+}
+
+.visualCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
