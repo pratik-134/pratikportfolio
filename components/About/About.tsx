@@ -106,8 +106,8 @@ export default function About() {
             <div className={styles.editorialCallout}>
               <p className={styles.calloutText}>
                 SPECIALIZATION: Component architecture, SSR/SSG rendering pipelines,
-                async state management with Redux-Saga, and production Lighthouse 90+
-                Core Web Vitals tuning.
+                Redux-Saga & React Query state management, Jest & React Testing Library,
+                WCAG accessibility, and Lighthouse 90+ Core Web Vitals tuning.
               </p>
             </div>
           </div>

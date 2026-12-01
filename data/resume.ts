@@ -46,7 +46,7 @@ export const PERSONAL_INFO = {
   experienceYears: '~4',
   status: 'Available for new opportunities',
   summary:
-    'Frontend developer who builds and ships production web apps with React.js and Next.js. Strong in component architecture, state management (Redux Toolkit, Redux-Saga), REST API integration, authentication and session management, SSR/SSG, SEO and Core Web Vitals, and CMS-driven platforms. Comfortable as the sole frontend developer on client projects, working directly with backend teams, clients and SEO specialists.',
+    'Frontend developer with nearly 4 years of professional experience building and shipping production web apps with React.js and Next.js. Skilled in component architecture, state management (Redux Toolkit, Redux-Saga, React Query), REST API integration, authentication and session management, and SSR/SSG rendering. Experienced in SEO and Core Web Vitals optimization, unit and integration testing (Jest, React Testing Library), accessible WCAG-compliant UI, and CMS-driven platforms. Works in agile teams with sprint planning and peer code reviews, and is comfortable as the sole frontend developer on client projects, working directly with backend teams, clients and SEO specialists.',
   resumeFileName: 'pratik_kumawat_frontend_developer.pdf',
   resumeDownloadName: 'Pratik_Kumawat_Resume.pdf',
 };
@@ -109,6 +109,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Auth and session management using cookies and Next.js middleware; REST APIs powering dynamic CMS-driven content.',
       'SSR/SSG with structured data (JSON-LD), dynamic sitemaps and indexing for organic search visibility.',
       'Optimized images/assets and Core Web Vitals, raising Google PageSpeed/Lighthouse scores from 60 to 90+.',
+      'Followed WCAG accessibility practices and cross-browser checks, and took part in agile sprint planning and peer code reviews.',
     ],
   },
   {
@@ -116,11 +117,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'React.js Developer',
     company: 'Maven Cluster',
     location: 'Indore, India',
-    period: 'Dec 2022 — Jan 2026',
+    period: 'Dec 2022 — Dec 2025',
     bullets: [
       'Sole React.js developer across multiple concurrent client projects, with Redux and Redux-Saga for async state orchestration.',
       'Built reusable, production-grade component libraries adopted across client projects, accelerating release velocity.',
       'Integrated REST APIs and third-party services including Stripe for secure payment checkout and webhook verification.',
+      'Wrote unit and integration tests with Jest and React Testing Library, and used React Query for data fetching and caching to keep applications stable and reduce network requests.',
       'Shipped features with clients and backend teams via Git/FTP, including CMS-based and Laravel Blade environments.',
     ],
   },
@@ -196,8 +198,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    title: 'State Architecture',
-    skills: ['Redux Toolkit', 'Redux-Saga', 'Context API', 'Async Side Effects'],
+    title: 'State & Caching',
+    skills: ['Redux Toolkit', 'Redux-Saga', 'React Query', 'Context API'],
   },
   {
     title: 'UI & Styling',
@@ -214,6 +216,16 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
+    title: 'Testing & Quality',
+    skills: [
+      'Jest',
+      'React Testing Library',
+      'Unit & Integration Testing',
+      'Accessibility (WCAG)',
+      'Cross-Browser Compatibility',
+    ],
+  },
+  {
     title: 'Performance & SEO',
     skills: [
       'Core Web Vitals (LCP, CLS, INP)',
@@ -224,14 +236,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    title: 'Tools & DevOps',
+    title: 'Tools & Workflows',
     skills: [
-      'Git & GitHub Actions',
-      'GitLab CI/CD',
+      'Git, GitHub Actions & GitLab CI/CD',
       'Docker Multi-Stage',
-      'Postman',
-      'Figma',
+      'Vite & Webpack',
+      'Postman & Figma',
       'FTP / SFTP',
+      'Agile Workflow & Code Reviews',
     ],
   },
 ];
@@ -243,11 +255,15 @@ export const MARQUEE_TECH = [
   'SCSS Modules',
   'Redux Toolkit',
   'Redux-Saga',
+  'React Query',
+  'Jest & RTL',
+  'WCAG Accessibility',
   'Core Web Vitals',
   'SSR & ISR',
   'Stripe Payments',
   'Docker',
-  'Lighthouse 95+',
+  'Vite & Webpack',
+  'Lighthouse 90+',
   'JSON-LD Schema',
   'REST APIs',
   'GitLab CI/CD',

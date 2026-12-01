@@ -103,7 +103,7 @@ export default function Hero({ ready = true }: HeroProps) {
               </div>
               <div className={styles.metaItem}>
                 <span className={styles.metaKey}>Focus</span>
-                <span className={styles.metaVal}>SSR, Redux-Saga & Core Web Vitals</span>
+                <span className={styles.metaVal}>SSR, State, Testing & Core Web Vitals</span>
               </div>
               <div className={styles.metaItem}>
                 <span className={styles.metaKey}>Location</span>
